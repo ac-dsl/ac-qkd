@@ -11,7 +11,7 @@ QKD protocol extracting an `ℓ`-bit key from an `m`-bit raw key via `ACQKD.hash
   `h ≤ HminSmooth ε (cq σ)` on its raw key given Eve's side information.
 -/
 import ACQKD.Hashing
-import ACQuantum.Assumptions
+import ACQuantum.LeftoverHash
 import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -73,12 +73,12 @@ theorem two_pow_neg_le_epsPE (m k : ℕ) {ν : ℝ} (hν0 : 0 < ν) (hν1 : ν �
     rw [le_div_iff₀ hden_pos]
     linarith
 
-/-- **Single-shot privacy amplification with `ACQKD.hash`**: given any sub-normalized c-q state
-`σ : Bits m → HermitianMat D ℂ` with `H^ε_min(X|D)_σ ≥ h`, hashing `X` with a uniform seed
-`s : Seed m ℓ` produces an `ℓ`-bit key within trace distance `½ √(2^ℓ · e^{-h}) + 2ε` of a
-uniform key independent of `(s, D)`. -/
+/-- **Single-shot privacy amplification with `ACQKD.hash`** (unconditional, standard axioms only):
+given any sub-normalized c-q state `σ : Bits m → HermitianMat D ℂ` with `H^ε_min(X|D)_σ ≥ h`,
+hashing `X` with a uniform seed `s : Seed m ℓ` produces an `ℓ`-bit key within trace distance
+`½ √(2^ℓ · e^{-h}) + 2ε` of a uniform key independent of `(s, D)`. -/
 theorem pa_traceDist_le {D : Type} [Fintype D] [DecidableEq D]
-    (m ℓ : ℕ) (hLHL : LeftoverHash) (σ : Bits m → HermitianMat D ℂ) (ε h : ℝ)
+    (m ℓ : ℕ) (σ : Bits m → HermitianMat D ℂ) (ε h : ℝ)
     (hsub : SubNormalized (cq σ)) (hε0 : 0 ≤ ε) (hε1 : ε < √(cq σ).trace)
     (hmin : (h : EReal) ≤ HminSmooth ε (cq σ)) :
     (1 / 2 : ℝ) * ((cq fun k : Bits ℓ => cq fun s : Seed m ℓ => (Fintype.card (Seed m ℓ) : ℝ)⁻¹ •
@@ -86,10 +86,14 @@ theorem pa_traceDist_le {D : Type} [Fintype D] [DecidableEq D]
         cq fun _ : Bits ℓ => cq fun _ : Seed m ℓ =>
           ((Fintype.card (Bits ℓ) : ℝ) * Fintype.card (Seed m ℓ))⁻¹ • ∑ x, σ x).mat.traceNorm ≤
       (1 / 2 : ℝ) * √((2 : ℝ) ^ ℓ * Real.exp (-h)) + 2 * ε := by
-  have hbound := hLHL σ (hash (m := m) (k := ℓ)) ε h hsub hε0 hε1 (hash_universal2 m ℓ) hmin
+  have hbound := leftoverHash_holds σ (hash (m := m) (k := ℓ)) ε h hsub hε0 hε1 (hash_universal2 m ℓ) hmin
   have hcard : (Fintype.card (Bits ℓ) : ℝ) = (2 : ℝ) ^ ℓ := by
     simp [Fintype.card_bool, Fintype.card_fin]
   simpa only [hcard] using hbound
+
+/-- info: 'ACQKD.pa_traceDist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms pa_traceDist_le
 
 end ACQKD
 
