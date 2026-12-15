@@ -1,0 +1,20 @@
+name = "ACQKD"
+version = "0.1.0"
+defaultTargets = ["ACQKD"]
+lintDriver = "batteries/runLinter"
+
+# Local development: share ac-core's built dependencies (Mathlib, Physlib) instead of rebuilding them.
+packagesDir = "../ac-core/.lake/packages"
+
+# Reusable QKD building blocks: universal₂ hashing, sifting, quantum channel resources,
+# key-confirmation correctness, and privacy amplification. Shared by BB84, E91, BBM92, …
+[[require]]
+name = "ACStd"
+path = "../ac-std"
+
+[[require]]
+name = "ACQuantum"
+path = "../ac-quantum"
+
+[[lean_lib]]
+name = "ACQKD"
