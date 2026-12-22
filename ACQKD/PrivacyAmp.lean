@@ -39,6 +39,16 @@ theorem epsPA_nonneg (m ℓ t : ℕ) (ν : ℝ) : 0 ≤ epsPA m ℓ t ν := by
 theorem epsPE_nonneg (m k : ℕ) (ν : ℝ) : 0 ≤ epsPE m k ν := by
   unfold epsPE; exact (Real.exp_pos _).le
 
+/-- Total TL17 QKD security error (Thm. 2 + Thm. 3, `δ = 0, r = 0`):
+authentication collision `2^{-t}` + privacy amplification `epsPA` + parameter estimation `2·epsPE`. -/
+def qkdEps (m k ℓ t : ℕ) (ν : ℝ) : ℝ :=
+  (2 : ℝ) ^ (-(t : ℤ)) + epsPA m ℓ t ν + 2 * epsPE m k ν
+
+/-- Combining Case A (`2√w_A`) and Case B (`w_B`) weights when `w_A + w_B ≤ 1`. -/
+theorem two_sqrt_add_le_two {a b : ℝ} (ha : 0 ≤ a) (hab : a + b ≤ 1) :
+    2 * √a + b ≤ 2 := by
+  nlinarith [sq_nonneg (1 - √a), Real.sq_sqrt ha]
+
 /-- For every `m, k : ℕ` and `0 < ν ≤ 1/2`, `2^{-k} ≤ epsPE m k ν`. -/
 theorem two_pow_neg_le_epsPE (m k : ℕ) {ν : ℝ} (hν0 : 0 < ν) (hν1 : ν ≤ 1 / 2) :
     (2 : ℝ) ^ (-(k : ℤ)) ≤ epsPE m k ν := by
