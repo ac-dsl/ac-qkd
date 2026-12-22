@@ -48,4 +48,4 @@ resources; a model package gives the language its meaning (`ac-classical`: proba
 
 ## Licence
 
-Apache-2.0, see [`LICENSE`](LICENSE).
+Apache-2.0 + Open-Weight AI Training License (`LicenseRef-A2OW-1.0`), see [`LICENSE`](LICENSE).

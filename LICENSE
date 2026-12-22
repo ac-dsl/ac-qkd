@@ -1,13 +1,14 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+          Apache-2.0 + Open-Weight AI Training License (A2OW-1.0)
+                 SPDX-License-Identifier: LicenseRef-A2OW-1.0
+     (Modified from the Apache License, Version 2.0; not an official
+                Apache Software Foundation license.)
 
    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
    1. Definitions.
 
       "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+      and distribution as defined by Sections 1 through 10 of this document.
 
       "Licensor" shall mean the copyright owner or entity authorized by
       the copyright owner that is granting the License.
@@ -64,19 +65,19 @@
       subsequently incorporated within the Work.
 
    2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+      this License (including Section 10), each Contributor hereby grants
+      to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+      irrevocable copyright license to reproduce, prepare Derivative Works
+      of, publicly display, publicly perform, sublicense, and distribute
+      the Work and such Derivative Works in Source or Object form.
 
    3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
+      this License (including Section 10), each Contributor hereby grants
+      to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+      irrevocable (except as stated in this section) patent license to make,
+      have made, use, offer to sell, sell, import, and otherwise transfer
+      the Work, where such license applies only to those patent claims
+      licensable by such Contributor that are necessarily infringed by their
       Contribution(s) alone or by combination of their Contribution(s)
       with the Work to which such Contribution(s) was submitted. If You
       institute patent litigation against any entity (including a
@@ -125,7 +126,8 @@
       for use, reproduction, or distribution of Your modifications, or
       for any such Derivative Works as a whole, provided Your use,
       reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+      the conditions stated in this License, and that any redistribution,
+      sublicense, or Derivative Work remains subject to Section 10.
 
    5. Submission of Contributions. Unless You explicitly state otherwise,
       any Contribution intentionally submitted for inclusion in the Work
@@ -173,29 +175,93 @@
       incurred by, or claims asserted against, such Contributor by reason
       of your accepting any such warranty or additional liability.
 
+   10. AI Model Training, Reservation of Rights, and Open-Weight Reciprocity.
+
+      (a) Reservation of Rights and TDM Opt-Out. Licensor and each
+          Contributor expressly reserve all rights with respect to Model
+          Training on the Work, including an express machine-readable and
+          contractual opt-out from text and data mining (including under
+          Article 4(3) of EU Directive 2019/790 and equivalent laws
+          worldwide), except as expressly permitted under Section 10(c).
+          This Section 10 applies to the Work in whole or in part, whether
+          source code, formal proofs, research, prose, documentation,
+          benchmarks, datasets, configurations, or other material.
+
+      (b) Definitions. For the purposes of this Section 10:
+
+          (i)   "Model Training" means using the Work, in whole or in part,
+                to create, train, pretrain, post-train, fine-tune, reinforce
+                (including using the Work as a verifier, reward signal, or
+                reinforcement-learning environment), align, distill, or
+                otherwise update the parameters or weights of any machine-
+                learning or artificial-intelligence model, or to generate
+                synthetic training data, proof traces, or training datasets
+                derived from the Work for any such purpose.
+
+          (ii)  "Resulting Model" means any machine-learning or artificial-
+                intelligence model whose weights or parameters are created,
+                modified, or updated through Model Training using the Work
+                (or using synthetic data, proof traces, or datasets derived
+                from the Work).
+
+          (iii) "Open-Weight Model" means a model whose complete, functional
+                inference weights (in a standard, unencrypted, usable
+                format) are publicly released and made freely available for
+                anyone to download, use, modify, and redistribute without a
+                paywall, seat fee, or proprietary access gate, under a
+                public open-weight license (such as Apache-2.0, MIT, BSD,
+                or an equivalent free-to-download open-weight license).
+
+      (c) Conditional Grant for Open-Weight Model Training. You are
+          permitted to engage in Model Training on the Work solely on the
+          condition that any Resulting Model that is distributed, hosted,
+          made available externally (including via an API or commercial
+          service), or used for commercial purposes is publicly released as
+          an Open-Weight Model no later than the earlier of such external
+          availability or commercial use.
+
+      (d) Direct Anti-Distillation and No Laundering. You may not
+          circumvent Section 10(c) by (i) using the Work to generate
+          synthetic data, proof traces, verification rewards, or training
+          datasets and using, transferring, or knowingly supplying them to
+          train, fine-tune, or distill into a model that is not released as
+          an Open-Weight Model in accordance with Section 10(c), or (ii)
+          directly distilling capabilities derived from the Work into a
+          model that is not released as an Open-Weight Model. For clarity,
+          once a Resulting Model has been validly released as an Open-Weight
+          Model in compliance with Section 10(c), this License does not
+          restrict the choice of open-weight license for that Resulting
+          Model or impose liability on its creator for independent
+          downstream actions of unrelated third parties.
+
+      (e) Non-Training Uses Unaffected. Nothing in Section 10 restricts
+          ordinary software, verification, research, or documentation uses
+          of the Work under Sections 1 through 9, including use in
+          proprietary software or use with third-party AI tools or coding
+          assistants for Your own non-training purposes; however, such use
+          grants no license or right to any tool or service provider to
+          retain or perform Model Training on the Work except in compliance
+          with Section 10(c).
+
+      (f) Flow-Down, Termination, and Severability. Any redistribution,
+          sublicense, or Derivative Work of the Work must remain subject to
+          this Section 10. Any violation of Section 10 automatically
+          terminates the breaching party's rights under this License without
+          affecting the rights of compliant downstream recipients; an
+          unintentional breach cured within 30 days of written notice
+          reinstates the breaching party's rights. If any part of Section 10
+          is held unenforceable, it shall be enforced to the maximum extent
+          permitted by law, and all remaining provisions remain in full
+          effect.
+
    END OF TERMS AND CONDITIONS
 
-   APPENDIX: How to apply the Apache License to your work.
+   APPENDIX: How to apply this License to your work.
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "{}"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+   Copyright 2026 onetimelabs Inc.
 
-   Copyright {2026} {onetimelabs Inc.}
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+   Licensed under the Apache-2.0 + Open-Weight AI Training License (A2OW-1.0)
+   (SPDX-License-Identifier: LicenseRef-A2OW-1.0).
+   You may not use this file except in compliance with the License.
+   See the LICENSE file in the root of this repository for the full terms
+   and limitations under the License.
